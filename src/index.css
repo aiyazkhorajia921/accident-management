@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fdfdfc;
+  --color-ink: #3b4a6b;
+  --color-book: #b08a62;
+  --color-rule: #9aa3b5;
+  --color-band: #3a4a73;
+}
+
+body {
+  @apply text-ink min-h-screen;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #e6e6e8;
+  background-image: linear-gradient(90deg, #d9d9dc, #ececee 40%, #e2e2e5);
+}
+
+input.check {
+  appearance: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  background: #fff;
+  border: 2px solid #444 !important;
+  border-radius: 0;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+}
+
+input.check:checked::after {
+  content: '✓';
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--color-band);
+}
+
+.bg-paper {
+  background-color: #fdfdfc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  color: #333;
+}
+
+h1 {
+  color: var(--color-band);
+  font-weight: 400;
+  font-size: 2.25rem;
+}
+
+h2,
+h3 {
+  background: var(--color-band);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.25rem 0.75rem;
+}
+
+label span {
+  color: #444;
+}
+
+input,
+textarea {
+  font-style: normal !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+}
+
+button[type='submit'] {
+  background: var(--color-band);
+  border-radius: 0;
+}
