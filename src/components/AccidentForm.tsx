@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useForm } from '@tanstack/react-form'
 import { Link } from 'react-router-dom'
 import type { AccidentData } from '../store'
+import privacyPolicyUrl from '../docs/PrivacyPolicy.pdf?url'
 
 const empty: AccidentData = {
   date: '',
@@ -99,7 +100,7 @@ function Field({ form, name, label, bold, type = 'text', rows, validate, classNa
                 />
               )}
             </label>
-            {err && <div className="text-red-700 text-xs mt-0.5">{field.state.meta.errors.join(', ')}</div>}
+            {err && <div className="text-red-700 text-xs mt-0.5">{[...new Set(field.state.meta.errors)].join(', ')}</div>}
           </div>
         )
       }}
@@ -136,8 +137,12 @@ interface AccidentFormProps {
 
 export default function AccidentForm({ initialValues, onSubmit, submitLabel }: AccidentFormProps) {
   const form = useForm({
-    defaultValues: { ...empty, ...initialValues },
-    onSubmit: async ({ value }) => onSubmit(value),
+    defaultValues: { ...empty, ...initialValues, privacyAccepted: false },
+    onSubmit: async ({ value }) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { privacyAccepted, ...data } = value
+      onSubmit(data)
+    },
   })
   const f = { form }
 
@@ -227,6 +232,38 @@ export default function AccidentForm({ initialValues, onSubmit, submitLabel }: A
           </div>
         </Section>
       </div>
+
+      <form.Field
+        name="privacyAccepted"
+        validators={{
+          onChange: ({ value }: { value: boolean }) => (value ? undefined : 'You must accept the privacy policy'),
+        }}
+      >
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        {(field: any) => (
+          <div className="mb-4">
+            <label className="flex gap-3 items-start text-sm cursor-pointer">
+              <input
+                type="checkbox"
+                className="check"
+                checked={field.state.value}
+                onChange={(e) => field.handleChange(e.target.checked)}
+                onBlur={field.handleBlur}
+              />
+              <span>
+                I have read and accept the{' '}
+                <a href={privacyPolicyUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                  privacy policy
+                </a>
+                .
+              </span>
+            </label>
+            {field.state.meta.errors.length > 0 && (
+              <div className="text-red-700 text-xs mt-0.5">{[...new Set(field.state.meta.errors)].join(', ')}</div>
+            )}
+          </div>
+        )}
+      </form.Field>
 
       <div className="flex gap-3 pt-2">
         <button type="submit" className="bg-ink text-paper px-5 py-2 font-bold hover:opacity-90">
