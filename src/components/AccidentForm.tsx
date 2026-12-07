@@ -60,7 +60,7 @@ interface FieldProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   form: any
   name: keyof AccidentData
-  label: string
+  label: ReactNode
   bold?: boolean
   type?: string
   rows?: number
@@ -76,7 +76,7 @@ function Field({ form, name, label, bold, type = 'text', rows, validate, classNa
         const err = field.state.meta.isTouched && field.state.meta.errors.length > 0
         return (
           <div className={className}>
-            <label className="flex items-end gap-2 text-sm">
+            <label className={`flex gap-2 text-sm ${rows ? 'flex-col' : 'items-end'}`}>
               <span className={`shrink-0 ${bold ? 'font-bold' : ''}`}>{label}</span>
               {rows ? (
                 <textarea
@@ -173,21 +173,52 @@ export default function AccidentForm({ initialValues, onSubmit, submitLabel }: A
       <Section n={3} title="About the accident">
         <Note>Continue on the back of this form if you need to.</Note>
         <div className="grid sm:grid-cols-[2fr_1fr] gap-4">
-          <Field {...f} name="date" label="When it happened. Date" bold type="date" validate={notFuture} />
+          <Field
+            {...f}
+            name="date"
+            label={
+              <>
+                <b>When it happened.</b> Date
+              </>
+            }
+            type="date"
+            validate={notFuture}
+          />
           <Field {...f} name="time" label="Time" type="time" validate={required} />
         </div>
-        <Field {...f} name="location" label="Where it happened. State room or place" bold validate={required} />
+        <Field
+          {...f}
+          name="location"
+          label={
+            <>
+              <b>Where it happened.</b> State room or place
+            </>
+          }
+          validate={required}
+        />
         <Field
           {...f}
           name="description"
-          label="How the accident happened. Give the cause if you can"
-          bold
+          label={
+            <>
+              <b>How the accident happened.</b> Give the cause if you can
+            </>
+          }
           rows={4}
           validate={all(required, minLen(10))}
         />
         <Field {...f} name="injury" label="If the person who had the accident suffered an injury, say what it was" />
         <div className="grid sm:grid-cols-[2fr_1fr] gap-4 pt-2">
-          <Field {...f} name="signature" label="Please sign the record and date it. Signature" bold validate={required} />
+          <Field
+            {...f}
+            name="signature"
+            label={
+              <>
+                <b>Please sign the record and date it.</b> Signature
+              </>
+            }
+            validate={required}
+          />
           <Field {...f} name="signDate" label="Date" type="date" validate={notFuture} />
         </div>
       </Section>
@@ -224,10 +255,25 @@ export default function AccidentForm({ initialValues, onSubmit, submitLabel }: A
           <p className="text-xs">
             Complete this box if the accident is reportable under the Reporting of Injuries, Diseases and Dangerous
             Occurrences Regulations (RIDDOR). To report, go to page 4 of this book or go to
-            http://www.hse.gov.uk/riddor/report.htm
+            <a
+              href="http://www.hse.gov.uk/riddor/report.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold underline"
+            >
+              http://www.hse.gov.uk/riddor/report.htm
+            </a>
           </p>
           <div className="grid sm:grid-cols-[2fr_1fr] gap-4">
-            <Field {...f} name="employerSignature" label="Please sign the record and date it. Signature" bold />
+            <Field
+              {...f}
+              name="employerSignature"
+              label={
+                <>
+                  <b>Please sign the record and date it.</b> Signature
+                </>
+              }
+            />
             <Field {...f} name="employerDate" label="Date" type="date" validate={optionalDate} />
           </div>
         </Section>
