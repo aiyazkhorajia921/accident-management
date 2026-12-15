@@ -13,37 +13,53 @@ export default function AccidentList() {
 
   return (
     <div>
-      <div className="flex items-center justify-between border-b-4 border-double border-ink pb-3 mb-6">
-        <h1 className="text-3xl sm:text-4xl font-bold uppercase tracking-wider">Accident Reporting</h1>
-        <Link to="/new" className="bg-ink text-paper px-4 py-2 rounded-sm font-bold hover:opacity-90">
+      <div className="flex flex-col gap-4 border-b border-divider pb-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-3xl sm:text-4xl font-bold text-heading-text">Accident Reporting</h1>
+        <Link
+          to="/new"
+          className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 font-bold text-white shadow-sm transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30"
+        >
           + New Accident
         </Link>
       </div>
 
       {items.length === 0 ? (
-        <p className="italic text-center py-10">No accidents recorded.</p>
+        <div className="rounded-xl border border-divider bg-white px-6 py-12 text-center">
+          <p className="text-muted-text">No accidents recorded.</p>
+        </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border border-ink">
-            <thead className="bg-ink text-paper uppercase text-sm">
+        <div className="overflow-x-auto rounded-xl border border-divider bg-white">
+          <table className="w-full text-left text-[15px]">
+            <thead className="border-b border-divider bg-field text-sm text-heading-text">
               <tr>
-                <th className="p-2">Date</th>
-                <th className="p-2">Name</th>
-                <th className="p-2">Location</th>
-                <th className="p-2">Injury</th>
-                <th className="p-2"></th>
+                <th className="px-4 py-3 font-semibold">Date</th>
+                <th className="px-4 py-3 font-semibold">Name</th>
+                <th className="px-4 py-3 font-semibold">Location</th>
+                <th className="px-4 py-3 font-semibold">Injury</th>
+                <th className="px-4 py-3"></th>
               </tr>
             </thead>
             <tbody>
               {items.map((a) => (
-                <tr key={a.id} className="border-t border-rule italic">
-                  <td className="p-2">{a.date} {a.time}</td>
-                  <td className="p-2">{a.name}</td>
-                  <td className="p-2">{a.location}</td>
-                  <td className="p-2">{a.injury}</td>
-                  <td className="p-2 whitespace-nowrap text-right not-italic">
-                    <Link to={`/edit/${a.id}`} className="underline mr-3">Edit</Link>
-                    <button onClick={() => remove(a.id)} className="underline text-red-700">Delete</button>
+                <tr key={a.id} className="border-t border-divider text-heading-text transition-colors hover:bg-field/60">
+                  <td className="px-4 py-4 whitespace-nowrap">{a.date} {a.time}</td>
+                  <td className="px-4 py-4">{a.name}</td>
+                  <td className="px-4 py-4">{a.location}</td>
+                  <td className="px-4 py-4">{a.injury}</td>
+                  <td className="px-4 py-4 whitespace-nowrap text-right">
+                    <Link
+                      to={`/edit/${a.id}`}
+                      className="mr-3 inline-flex rounded-lg border border-field-border px-3 py-2 font-semibold text-heading-text transition hover:bg-field-hover"
+                    >
+                      Edit
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => remove(a.id)}
+                      className="rounded-lg px-3 py-2 font-semibold text-red-700 transition hover:bg-red-50"
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}

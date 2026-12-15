@@ -18,7 +18,7 @@ export default function EditAccident() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold uppercase tracking-wider border-b-4 border-double border-ink pb-3 mb-6">
+      <h1 className="mb-6 border-b border-divider pb-4 text-3xl font-bold">
         Edit Accident
       </h1>
       <AccidentForm

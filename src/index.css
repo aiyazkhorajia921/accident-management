@@ -1,72 +1,79 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #fdfdfc;
-  --color-ink: #3b4a6b;
-  --color-book: #b08a62;
-  --color-rule: #9aa3b5;
-  --color-band: #3a4a73;
+  --color-brand: #e54a24;
+  --color-brand-hover: #c93d1a;
+  --color-page: #f6f7f9;
+  --color-heading-text: #343a46;
+  --color-muted-text: #7a8291;
+  --color-placeholder: #9aa2b1;
+  --color-field: #f9fafb;
+  --color-field-border: #d1d5db;
+  --color-field-hover: #f4f6f8;
+  --color-divider: #edf0f4;
+  --color-check-border: #cfd5df;
+  --color-surface: #ffffff;
+  --color-text: #333333;
 }
 
 body {
-  @apply text-ink min-h-screen;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #e6e6e8;
-  background-image: linear-gradient(90deg, #d9d9dc, #ececee 40%, #e2e2e5);
+  @apply text-heading-text min-h-screen;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background-color: var(--color-page);
 }
 
 input.check {
   appearance: none;
-  width: 1.4rem;
-  height: 1.4rem;
+  width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
-  background: #fff;
-  border: 2px solid #444 !important;
-  border-radius: 0;
+  background: var(--color-field);
+  border: 1px solid var(--color-check-border) !important;
+  border-radius: 4px;
   cursor: pointer;
   display: inline-grid;
   place-content: center;
+  outline: none;
 }
 
 input.check:checked::after {
   content: '✓';
-  font-size: 1.1rem;
+  font-size: 0.875rem;
   line-height: 1;
-  color: var(--color-band);
+  color: var(--color-brand);
+}
+
+input.check:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(229, 74, 36, 0.2);
 }
 
 .bg-paper {
-  background-color: #fdfdfc;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  color: #333;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 30px rgba(43, 52, 69, 0.10);
+  color: var(--color-text);
 }
 
 h1 {
-  color: var(--color-band);
-  font-weight: 400;
-  font-size: 2.25rem;
+  color: var(--color-heading-text);
+  font-weight: 700;
+  font-size: 2rem;
 }
 
 h2,
 h3 {
-  background: var(--color-band);
-  color: #fff;
+  background: transparent;
+  color: var(--color-heading-text);
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 0.25rem 0.75rem;
+  font-size: 1rem;
+  padding: 0;
 }
 
 label span {
-  color: #444;
-}
-
-input,
-textarea {
-  font-style: normal !important;
-  border-bottom: 1px solid var(--color-rule) !important;
+  color: var(--color-heading-text);
 }
 
 button[type='submit'] {
-  background: var(--color-band);
-  border-radius: 0;
+  background: var(--color-brand);
+  border-radius: 8px;
 }
